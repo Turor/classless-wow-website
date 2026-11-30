@@ -48,3 +48,19 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// CVE pipeline: lock every resolvable configuration so OSV-Scanner and Dependabot see
+// the full transitive graph. Update with: ./gradlew resolveAndLockAll --write-locks
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+tasks.register('resolveAndLockAll') {
+    notCompatibleWithConfigurationCache("Filters configurations at execution time")
+    doFirst {
+        assert gradle.startParameter.writeDependencyLocks : "run with --write-locks"
+    }
+    doLast {
+        configurations.findAll { it.canBeResolved }.each { it.resolve() }
+    }
+}
