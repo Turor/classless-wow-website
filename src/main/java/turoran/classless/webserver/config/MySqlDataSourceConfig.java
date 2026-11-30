@@ -5,8 +5,8 @@ import javax.sql.DataSource;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
-import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -31,16 +31,12 @@ public class MySqlDataSourceConfig {
     @Primary
     @Bean(name = "mysqlDataSourceProperties")
     public DataSourceProperties mysqlDataSourceProperties(Environment env) {
-        log.error("Provided URL, Username, Driver: {}, {}, {}",
-                env.getProperty("spring.datasource.mysql.url"),
-                env.getProperty("spring.datasource.mysql.username"),
-                env.getProperty("spring.datasource.mysql.driver-class-name"));
         DataSourceProperties p = new DataSourceProperties();
         p.setUrl(env.getProperty("spring.datasource.mysql.url"));
         p.setUsername(env.getProperty("spring.datasource.mysql.username"));
         p.setPassword(env.getProperty("spring.datasource.mysql.password"));
         p.setDriverClassName(env.getProperty("spring.datasource.mysql.driver-class-name"));
-        log.error("MySQL DataSource Properties: {}", p.determineUrl());
+        log.info("MySQL datasource configured");
         return p;
     }
 
