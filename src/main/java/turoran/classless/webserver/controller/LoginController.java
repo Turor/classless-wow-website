@@ -26,7 +26,7 @@ public class LoginController {
     @PostMapping("/login")
     public ResponseEntity<String> handleLogin(@RequestParam String password,
                                             HttpServletRequest request) throws IOException {
-        log.info("Password:{}", password);
+        log.info("Gate login attempt");
         if (this.password.equals(password)) {
             log.info("Login successful");
             request.getSession().setAttribute("authenticated", true);
