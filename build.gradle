@@ -31,7 +31,7 @@ dependencies {
     // https://mvnrepository.com/artifact/org.xerial/sqlite-jdbc
     implementation("org.xerial:sqlite-jdbc:3.50.3.0")
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-community-dialects
-    implementation("org.hibernate.orm:hibernate-community-dialects:6.6.29.Final")
+    implementation("org.hibernate.orm:hibernate-community-dialects:7.4.17.Final")
     // https://mvnrepository.com/artifact/software.amazon.awssdk/s3
     implementation("software.amazon.awssdk:s3:2.35.0")
     // https://mvnrepository.com/artifact/software.amazon.awssdk/auth
