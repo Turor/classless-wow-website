@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: daily
+      time: "04:00"
+      timezone: America/Chicago
+    open-pull-requests-limit: 10
+    groups:
+      gradle-patch-minor:
+        update-types: [minor, patch]
+    # Majors still arrive as separate, ungrouped PRs (Warden asks Matthew before merging).
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+      time: "04:00"
+      timezone: America/Chicago
+    groups:
+      actions-patch-minor:
+        update-types: [minor, patch]
