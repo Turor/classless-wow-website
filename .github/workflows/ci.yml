@@ -37,7 +37,7 @@ jobs:
         run: bash ./gradlew --no-daemon build
 
       - name: Upload app jar
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: app-jar
           path: build/libs/*SNAPSHOT.jar
@@ -58,7 +58,7 @@ jobs:
 
       - name: Upload OSV results
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: osv-results
           path: osv-results.json
