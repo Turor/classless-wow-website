@@ -33,9 +33,9 @@ dependencies {
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-community-dialects
     implementation("org.hibernate.orm:hibernate-community-dialects") // version managed by Spring Boot (Hibernate 7)
     // https://mvnrepository.com/artifact/software.amazon.awssdk/s3
-    implementation("software.amazon.awssdk:s3:2.59.10")
+    implementation("software.amazon.awssdk:s3:2.59.11")
     // https://mvnrepository.com/artifact/software.amazon.awssdk/auth
-    implementation("software.amazon.awssdk:auth:2.59.10")
+    implementation("software.amazon.awssdk:auth:2.59.11")
     compileOnly 'org.projectlombok:lombok'
 //    developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
     // Boot 4.2 manages Connector/J 26.x (a major jump). Hold the 9.x line that prod
